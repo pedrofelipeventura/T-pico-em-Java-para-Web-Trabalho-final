@@ -1,0 +1,10 @@
+.certificado {
+    border: 6px double #198754;
+    padding: 3rem 2rem;
+}
+
+@media print {
+    .nao-imprimir {
+        display: none !important;
+    }
+}

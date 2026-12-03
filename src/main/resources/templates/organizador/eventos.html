@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Meus eventos')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>Meus eventos</h1>
+    <a class="btn btn-success mb-3" th:href="@{/organizador/eventos/novo}">Novo evento</a>
+    <p th:if="${eventos.isEmpty()}">Você ainda não criou eventos.</p>
+    <div class="table-responsive" th:unless="${eventos.isEmpty()}">
+        <table class="table">
+            <thead><tr><th>Título</th><th>Período</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+            <tr th:each="e : ${eventos}">
+                <td th:text="${e.titulo}"></td>
+                <td th:text="${#temporals.format(e.dataInicio, 'dd/MM/yyyy')} + ' a ' + ${#temporals.format(e.dataFim, 'dd/MM/yyyy')}"></td>
+                <td th:text="${e.status}"></td>
+                <td class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{/organizador/eventos/{id}/atividades(id=${e.id})}">Atividades</a>
+                    <a class="btn btn-sm btn-outline-secondary" th:if="${e.status.name() != 'ENCERRADO'}"
+                       th:href="@{/organizador/eventos/{id}/editar(id=${e.id})}">Editar</a>
+                    <form method="post" th:if="${e.status.name() == 'RASCUNHO'}"
+                          th:action="@{/organizador/eventos/{id}/publicar(id=${e.id})}">
+                        <button class="btn btn-sm btn-success" type="submit">Publicar</button>
+                    </form>
+                    <form method="post" th:if="${e.status.name() == 'PUBLICADO'}"
+                          th:action="@{/organizador/eventos/{id}/encerrar(id=${e.id})}">
+                        <button class="btn btn-sm btn-warning" type="submit">Encerrar</button>
+                    </form>
+                    <form method="post" th:action="@{/organizador/eventos/{id}/excluir(id=${e.id})}"
+                          onsubmit="return confirm('Excluir este evento?')">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

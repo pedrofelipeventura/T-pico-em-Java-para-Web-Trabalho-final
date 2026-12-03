@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Inscritos e presença')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1 th:text="'Inscritos em ' + ${atividade.titulo}"></h1>
+    <a th:href="@{/organizador/eventos/{id}/atividades(id=${atividade.evento.id})}">Voltar para as atividades</a>
+    <p class="mt-3" th:if="${inscricoes.isEmpty()}">Nenhum inscrito.</p>
+    <form class="mt-3" method="post" th:unless="${inscricoes.isEmpty()}"
+          th:action="@{/organizador/atividades/{id}/presenca(id=${atividade.id})}">
+        <table class="table">
+            <thead><tr><th>Presente</th><th>Nome</th><th>Email</th></tr></thead>
+            <tbody>
+            <tr th:each="i : ${inscricoes}">
+                <td><input class="form-check-input" type="checkbox" name="presentes"
+                           th:value="${i.id}" th:checked="${i.presente}"/></td>
+                <td th:text="${i.usuario.nome}"></td>
+                <td th:text="${i.usuario.email}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <button class="btn btn-success" type="submit">Salvar presença</button>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

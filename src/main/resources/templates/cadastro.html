@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Criar conta')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="col-md-5 mx-auto">
+        <h1>Criar conta</h1>
+        <form th:action="@{/cadastro}" th:object="${form}" method="post" novalidate="novalidate">
+        <div class="mb-3">
+            <label class="form-label" for="nome">Nome</label>
+            <input class="form-control" type="text" th:field="*{nome}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{nome}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{email}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="senha">Senha</label>
+            <input class="form-control" type="password" th:field="*{senha}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{senha}"></div>
+        </div>
+        <button class="btn btn-success" type="submit">Cadastrar</button>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

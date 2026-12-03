@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Eventos')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>Eventos publicados</h1>
+    <form class="row g-2 mb-4" method="get" th:action="@{/}">
+        <div class="col-auto">
+            <select class="form-select" name="categoria">
+                <option value="">Todas as categorias</option>
+                <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nome}"
+                        th:selected="${c.id == categoriaId}"></option>
+            </select>
+        </div>
+        <div class="col-auto"><button class="btn btn-success" type="submit">Filtrar</button></div>
+    </form>
+
+    <p th:if="${pagina.isEmpty()}">Nenhum evento encontrado.</p>
+
+    <div class="card mb-3" th:each="evento : ${pagina.content}">
+        <div class="card-body">
+            <h2 class="h5" th:text="${evento.titulo}"></h2>
+            <p class="text-muted mb-1">
+                <span th:text="${evento.categoria.nome}"></span> |
+                <span th:text="${#temporals.format(evento.dataInicio, 'dd/MM/yyyy')}"></span> a
+                <span th:text="${#temporals.format(evento.dataFim, 'dd/MM/yyyy')}"></span> |
+                <span th:text="${evento.local}"></span>
+            </p>
+            <a th:href="@{/eventos/{id}(id=${evento.id})}">Ver detalhes</a>
+        </div>
+    </div>
+
+    <div class="d-flex gap-3 align-items-center" th:if="${pagina.totalPages > 1}">
+        <a th:if="${pagina.hasPrevious()}"
+           th:href="@{/(pagina=${pagina.number - 1}, categoria=${categoriaId})}">Anterior</a>
+        <span th:text="'Página ' + ${pagina.number + 1} + ' de ' + ${pagina.totalPages}"></span>
+        <a th:if="${pagina.hasNext()}"
+           th:href="@{/(pagina=${pagina.number + 1}, categoria=${categoriaId})}">Próxima</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

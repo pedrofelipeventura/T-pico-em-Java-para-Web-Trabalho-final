@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Entrar')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="col-md-5 mx-auto">
+        <h1>Entrar</h1>
+        <div class="alert alert-danger" th:if="${param.error}">Email ou senha inválidos.</div>
+        <div class="alert alert-success" th:if="${param.logout}">Você saiu do sistema.</div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" required="required"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="senha">Senha</label>
+                <input class="form-control" type="password" id="senha" name="senha" required="required"/>
+            </div>
+            <button class="btn btn-success" type="submit">Entrar</button>
+            <a class="ms-3" th:href="@{/cadastro}">Criar conta</a>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

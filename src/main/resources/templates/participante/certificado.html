@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Certificado')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <div class="certificado text-center">
+        <h1>Certificado</h1>
+        <p class="lead">
+            Certificamos que <strong th:text="${certificado.participante().nome}"></strong>
+            participou do evento <strong th:text="${certificado.evento().titulo}"></strong>,
+            realizado de <span th:text="${#temporals.format(certificado.evento().dataInicio, 'dd/MM/yyyy')}"></span>
+            a <span th:text="${#temporals.format(certificado.evento().dataFim, 'dd/MM/yyyy')}"></span>,
+            com carga horária total de
+            <strong th:text="${certificado.cargaHorariaTotal()} + ' horas'"></strong>.
+        </p>
+        <h2 class="h5 mt-4">Atividades com presença</h2>
+        <ul class="list-unstyled">
+            <li th:each="i : ${certificado.inscricoes()}"
+                th:text="${i.atividade.titulo} + ' (' + ${i.atividade.cargaHoraria} + 'h)'"></li>
+        </ul>
+    </div>
+    <div class="text-center mt-3 nao-imprimir">
+        <button class="btn btn-success" type="button" onclick="window.print()">Imprimir</button>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

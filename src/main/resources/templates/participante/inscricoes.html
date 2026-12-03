@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Minhas inscrições')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>Minhas inscrições</h1>
+    <p th:if="${inscricoes.isEmpty()}">Você ainda não tem inscrições.</p>
+    <div class="table-responsive" th:unless="${inscricoes.isEmpty()}">
+        <table class="table">
+            <thead><tr><th>Evento</th><th>Atividade</th><th>Início</th><th>Presença</th><th>Ações</th></tr></thead>
+            <tbody>
+            <tr th:each="i : ${inscricoes}">
+                <td><a th:href="@{/eventos/{id}(id=${i.atividade.evento.id})}"
+                       th:text="${i.atividade.evento.titulo}"></a></td>
+                <td th:text="${i.atividade.titulo}"></td>
+                <td th:text="${#temporals.format(i.atividade.inicio, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${i.presente} ? 'Presente' : 'Sem registro'"></td>
+                <td>
+                    <form method="post" th:action="@{/inscricoes/{id}/cancelar(id=${i.id})}"
+                          th:if="${i.atividade.inicio.isAfter(#temporals.createNow())}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar</button>
+                    </form>
+                    <a class="btn btn-sm btn-success"
+                       th:if="${i.presente and i.atividade.evento.status.name() == 'ENCERRADO'}"
+                       th:href="@{/certificados/{id}(id=${i.atividade.evento.id})}">Certificado</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Usuários')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>Usuários</h1>
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th>Nome</th><th>Email</th><th>Perfis</th><th>Ações</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.nome}"></td>
+                <td th:text="${u.email}"></td>
+                <td>
+                    <span class="badge text-bg-secondary me-1" th:each="p : ${u.perfis}" th:text="${p.nome}"></span>
+                </td>
+                <td th:unless="${u.admin}">
+                    <form method="post" th:unless="${u.organizador}"
+                          th:action="@{/admin/usuarios/{id}/conceder-organizador(id=${u.id})}">
+                        <button class="btn btn-sm btn-success" type="submit">Tornar organizador</button>
+                    </form>
+                    <form method="post" th:if="${u.organizador}"
+                          th:action="@{/admin/usuarios/{id}/retirar-organizador(id=${u.id})}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Retirar organizador</button>
+                    </form>
+                </td>
+                <td th:if="${u.admin}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

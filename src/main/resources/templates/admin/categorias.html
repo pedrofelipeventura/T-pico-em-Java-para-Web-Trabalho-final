@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Categorias')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/layout :: cabecalho}"></header>
+<nav th:replace="~{fragments/layout :: menu}"></nav>
+<main class="container my-4 flex-grow-1">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+    <h1>Categorias</h1>
+    <form class="col-md-6 mb-4" method="post" th:object="${form}" novalidate="novalidate"
+          th:action="${categoriaId == null} ? @{/admin/categorias} : @{/admin/categorias/{id}/editar(id=${categoriaId})}">
+        <div class="mb-3">
+            <label class="form-label" for="nome">Nome da categoria</label>
+            <input class="form-control" type="text" th:field="*{nome}" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:errors="*{nome}"></div>
+        </div>
+        <button class="btn btn-success" type="submit"
+                th:text="${categoriaId == null} ? 'Adicionar' : 'Salvar'"></button>
+        <a class="ms-3" th:if="${categoriaId != null}" th:href="@{/admin/categorias}">Cancelar</a>
+    </form>
+    <table class="table">
+        <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${categorias}">
+            <td th:text="${c.nome}"></td>
+            <td class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-secondary"
+                   th:href="@{/admin/categorias/{id}/editar(id=${c.id})}">Editar</a>
+                <form method="post" th:action="@{/admin/categorias/{id}/excluir(id=${c.id})}"
+                      onsubmit="return confirm('Excluir esta categoria?')">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>
