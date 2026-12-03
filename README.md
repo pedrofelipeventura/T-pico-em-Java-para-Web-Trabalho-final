@@ -2,7 +2,7 @@
 
 Tópicos em Java para a Web — Prof. Corneli Gomes Furtado Júnior — IFCE Campus Fortaleza
 
-**Integrante:** SEU NOME AQUI
+**Integrante:** Pedro Felipe Monteiro Ventura
 
 **Vídeo:** COLE O LINK AQUI
 
@@ -15,7 +15,7 @@ Java 21, Spring Boot 3.5, Spring MVC + Thymeleaf, Spring Data JPA, Spring Securi
 Pré-requisito: Docker com Docker Compose v2.
 
 ```bash
-git clone URL_DO_REPOSITORIO eventif
+git clone https://github.com/pedrofelipeventura/T-pico-em-Java-para-Web-Trabalho-final.git eventif
 cd eventif
 docker compose up --build
 ```
