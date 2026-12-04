@@ -4,7 +4,7 @@ Tópicos em Java para a Web — Prof. Corneli Gomes Furtado Júnior — IFCE Cam
 
 **Integrante:** Pedro Felipe Monteiro Ventura
 
-**Vídeo:** COLE O LINK AQUI
+**Vídeo:** https://youtu.be/Bs8BSTbUBkw
 
 ## Tecnologias
 
